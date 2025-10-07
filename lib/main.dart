@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Counter App',
       theme: AppTheme.theme,
-      home: const CounterScreen(),
+      home: const CounterPage(),
     );
   }
 }

@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 
 class CustomFloatingActionButton extends StatelessWidget {
-  final ShapeBorder shape;
   final IconData icon;
   final VoidCallback? onPressed;
+  final ShapeBorder shape;
   final bool enabledFeedBack;
+  final String? tooltip;
 
   const CustomFloatingActionButton({
     super.key,
-    this.shape = const StadiumBorder(),
     required this.icon,
     this.onPressed,
+    this.shape = const CircleBorder(),
     this.enabledFeedBack = true,
+    this.tooltip,
   });
 
   @override
@@ -20,6 +22,7 @@ class CustomFloatingActionButton extends StatelessWidget {
       shape: shape,
       onPressed: onPressed,
       enableFeedback: enabledFeedBack,
+      tooltip: tooltip,
       child: Icon(icon),
     );
   }
