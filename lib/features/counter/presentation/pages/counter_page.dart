@@ -25,13 +25,15 @@ class CounterView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Counter App'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh_rounded),
-            onPressed: () => counterCubit.reset(),
+        title: const Text(
+          'Counter App',
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.normal,
           ),
-        ],
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
       ),
       body: BlocBuilder<CounterCubit, CounterState>(
         builder: (context, state) {
@@ -44,7 +46,7 @@ class CounterView extends StatelessWidget {
                   style: textStyles.displayLarge,
                 ),
                 Text(
-                  state.counter == 1 ? 'click' : 'clicks',
+                  'clicks...',
                   style: textStyles.bodyLarge,
                 ),
               ],
@@ -52,28 +54,34 @@ class CounterView extends StatelessWidget {
           );
         },
       ),
-      floatingActionButton: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          CustomFloatingActionButton(
-            icon: Icons.refresh_rounded,
-            onPressed: () => counterCubit.reset(),
-            tooltip: 'Reset',
-          ),
-          const SizedBox(height: 10),
-          CustomFloatingActionButton(
-            icon: Icons.add,
-            onPressed: () => counterCubit.increment(),
-            tooltip: 'Increment',
-          ),
-          const SizedBox(height: 10),
-          CustomFloatingActionButton(
-            icon: Icons.remove,
-            onPressed: () => counterCubit.decrement(),
-            tooltip: 'Decrement',
-          ),
-        ],
+      floatingActionButton: BlocBuilder<CounterCubit, CounterState>(
+        builder: (context, state) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                CustomFloatingActionButton(
+                  icon: Icons.remove,
+                  onPressed: state.counter == 0 ? null : () => counterCubit.decrement(),
+                  tooltip: 'Decrement',
+                ),
+                CustomFloatingActionButton(
+                  icon: Icons.refresh_rounded,
+                  onPressed: state.counter == 0 ? null : () => counterCubit.reset(),
+                  tooltip: 'Reset',
+                ),
+                CustomFloatingActionButton(
+                  icon: Icons.add,
+                  onPressed: () => counterCubit.increment(),
+                  tooltip: 'Increment',
+                ),
+              ],
+            ),
+          );
+        },
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }
